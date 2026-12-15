@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Третья полка{% endblock %}</title>
+  <link rel="icon" href="{% static 'blog/img/mark.svg' %}?v=7" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'blog/css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="{% url 'home' %}">
+        <img src="{% static 'blog/img/mark.svg' %}?v=7" alt="" width="40" height="40">
+        Третья полка
+      </a>
+      <nav class="nav">
+        <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Главная</a>
+        <a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>О блоге</a>
+        <a href="{% url 'guestbook' %}" {% if request.resolver_match.url_name == 'guestbook' %}aria-current="page"{% endif %}>Книга отзывов</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="message {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>Третья полка. Личный блог. 2026 год.</p>
+  </footer>
+</body>
+</html>

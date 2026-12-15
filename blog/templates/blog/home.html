@@ -1,0 +1,27 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}Главная — Третья полка{% endblock %}
+
+{% block content %}
+  <section class="intro">
+    <p class="eyebrow">Заметки</p>
+    <h1>Обычные дни, записанные, пока они ещё тёплые.</h1>
+    <p class="lede">Здесь кухня, книжные полки и город после дождя. Короткие записи без спешки и без ленты.</p>
+  </section>
+
+  <section class="post-list">
+    {% for post in posts %}
+      <article class="post-card">
+        <a class="post-card-link" href="{% url 'post' post.id %}">
+          <img src="{% static post.image %}" alt="{{ post.title }}" width="1280" height="720">
+          <div class="post-card-body">
+            <p class="post-date">{{ post.date }}</p>
+            <h2>{{ post.title }}</h2>
+            <p>{{ post.excerpt }}</p>
+          </div>
+        </a>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}

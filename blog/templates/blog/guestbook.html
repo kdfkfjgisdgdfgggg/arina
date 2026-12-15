@@ -1,0 +1,50 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Книга отзывов — Третья полка{% endblock %}
+
+{% block content %}
+  <section class="intro">
+    <p class="eyebrow">Книга отзывов</p>
+    <h1>Несколько слов после чтения.</h1>
+    <p class="lede">На странице только те отзывы, которые администратор уже отметил как проверенные.</p>
+  </section>
+
+  <div class="guestbook">
+    <section class="entries" aria-label="Проверенные отзывы">
+      <h2>Отзывы</h2>
+      {% if entries %}
+        <ul class="entry-list">
+          {% for entry in entries %}
+            <li class="entry">
+              <p class="entry-name">{{ entry.full_name }}</p>
+              <p class="entry-text">{{ entry.text }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">Пока нет проверенных отзывов. Первый может быть вашим — он появится здесь после проверки.</p>
+      {% endif %}
+    </section>
+
+    <section class="composer">
+      <h2>Оставить отзыв</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              <ul class="errors">
+                {% for error in field.errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit">Отправить на проверку</button>
+      </form>
+    </section>
+  </div>
+{% endblock %}

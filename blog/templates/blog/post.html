@@ -1,0 +1,15 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} — Третья полка{% endblock %}
+
+{% block content %}
+  <article class="sheet">
+    <p class="eyebrow"><a href="{% url 'home' %}">Все записи</a> · {{ post.date }}</p>
+    <h1>{{ post.title }}</h1>
+    <img class="sheet-figure" src="{% static post.image %}" alt="" width="1280" height="720">
+    {% for paragraph in post.paragraphs %}
+      <p>{{ paragraph }}</p>
+    {% endfor %}
+  </article>
+{% endblock %}
